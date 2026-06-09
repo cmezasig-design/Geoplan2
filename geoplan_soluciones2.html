@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geoplan Soluciones – Topografía, Fotogrametría & Subdivisiones</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0D2B45;
+      --blue:   #1A5276;
+      --mid:    #2E86C1;
+      --light:  #AED6F1;
+      --pale:   #EAF4FB;
+      --white:  #FFFFFF;
+      --accent: #1ABC9C;
+      --text:   #1C2833;
+      --muted:  #5D6D7E;
+      --card-shadow: 0 4px 24px rgba(13,43,69,.10)}}}}}}}}}}}}}}}}}}3
+
+.
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; color: var(--text); background: var(--white); font-size: 17px; line-height: 1.65; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,43,69,.96); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw; height: 64px;
+    }
+    .nav-logo { font-family: 'Montserrat',sans-serif; font-weight: 900; font-size: 1.25rem; color: var(--white); letter-spacing: -.5px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--light); text-decoration: none; font-size: .9rem; font-weight: 500; letter-spacing: .5px; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      margin-top: 64px; min-height: calc(100vh - 64px);
+      background: linear-gradient(160deg, var(--navy) 0%, var(--blue) 60%, var(--mid) 100%);
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      gap: 3rem; padding: 6rem 6vw 5rem; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(26,188,156,.12) 0%, transparent 70%);
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-eyebrow { font-family: 'Montserrat',sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; }
+    .hero h1 { font-family: 'Montserrat',sans-serif; font-size: clamp(2.4rem,4.5vw,3.8rem); font-weight: 900; color: var(--white); line-height: 1.08; margin-bottom: 1.5rem; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub { font-size: 1.1rem; color: var(--light); max-width: 480px; margin-bottom: 2.5rem; font-weight: 300; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .55rem;
+      background: var(--accent); color: var(--white); padding: .85rem 2rem; border-radius: 6px;
+      font-family: 'Montserrat',sans-serif; font-weight: 700; font-size: .95rem; text-decoration: none; letter-spacing: .3px; transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: #17a589; transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .55rem;
+      border: 2px solid rgba(174,214,241,.4); color: var(--light); padding: .85rem 1.8rem; border-radius: 6px;
+      font-family: 'Montserrat',sans-serif; font-weight: 600; font-size: .95rem; text-decoration: none; transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--light); color: var(--white); }
+    .hero-image { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+    .drone-frame { width: 100%; max-width: 500px; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,.45); border: 2px solid rgba(174,214,241,.25); }
+    .drone-frame img { width: 100%; display: block; object-fit: cover; }
+    .stat-chips { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
+    .chip { background: rgba(255,255,255,.1); border: 1px solid rgba(174,214,241,.3); color: var(--light); padding: .4rem 1rem; border-radius: 20px; font-size: .82rem; font-weight: 500; backdrop-filter: blur(4px); }
+
+    section { padding: 5.5rem 6vw; }
+    .section-label { font-family: 'Montserrat',sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; color: var(--mid); margin-bottom: .75rem; }
+    h2 { font-family: 'Montserrat',sans-serif; font-size: clamp(1.8rem,3vw,2.6rem); font-weight: 800; color: var(--navy); line-height: 1.15; margin-bottom: 1rem; }
+    .section-intro { font-size: 1.05rem; color: var(--muted); max-width: 620px; margin-bottom: 3rem; }
+    .divider { width: 48px; height: 4px; background: var(--accent); border-radius: 2px; margin-bottom: 1.5rem; }
+
+    #servicios { background: var(--pale); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px,1fr)); gap: 1.5rem; }
+    .service-card { background: var(--white); border-radius: 12px; padding: 2rem 1.8rem; box-shadow: var(--card-shadow); border-top: 4px solid var(--mid); transition: transform .2s, box-shadow .2s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 36px rgba(13,43,69,.14); }
+    .service-icon { width: 48px; height: 48px; background: var(--pale); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.1rem; }
+    .service-card h3 { font-family: 'Montserrat',sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
+    .service-card p { font-size: .95rem; color: var(--muted); }
+
+    #fotogrametria { background: var(--white); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .foto-img-wrap { border-radius: 14px; overflow: hidden; box-shadow: var(--card-shadow); position: relative; }
+    .foto-img-wrap img { width: 100%; display: block; }
+    .foto-badge { position: absolute; bottom: 16px; left: 16px; background: rgba(13,43,69,.88); color: var(--light); padding: .5rem 1rem; border-radius: 6px; font-size: .82rem; font-weight: 600; backdrop-filter: blur(4px); }
+    .foto-features { list-style: none; display: flex; flex-direction: column; gap: .85rem; margin-top: 1.5rem; }
+    .foto-features li { display: flex; align-items: flex-start; gap: .75rem; font-size: .97rem; color: var(--text); }
+    .feat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: .55rem; flex-shrink: 0; }
+
+    #subdivisiones { background: var(--pale); }
+    .subd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .subd-img-wrap { border-radius: 14px; overflow: hidden; box-shadow: 0 6px 30px rgba(13,43,69,.18); border: 1px solid var(--light); }
+    .subd-img-wrap img { width: 100%; display: block; }
+    .subd-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--pale); padding: 3rem 2rem; text-align: center; gap: 1rem; border-radius: 14px; border: 2px dashed var(--light); }
+    .subd-steps { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1.5rem; }
+    .step { display: flex; gap: 1rem; align-items: flex-start; background: var(--white); padding: 1.1rem 1.3rem; border-radius: 10px; box-shadow: var(--card-shadow); }
+    .step-num { font-family: 'Montserrat',sans-serif; font-size: 1.3rem; font-weight: 900; color: var(--mid); line-height: 1; min-width: 2rem; }
+    .step-body h4 { font-family: 'Montserrat',sans-serif; font-weight: 700; font-size: .95rem; color: var(--navy); margin-bottom: .25rem; }
+    .step-body p { font-size: .9rem; color: var(--muted); }
+
+    #regularizaciones { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); color: var(--white); }
+    #regularizaciones h2 { color: var(--white); }
+    #regularizaciones .section-intro { color: var(--light); }
+    #regularizaciones .section-label { color: var(--accent); }
+    .reg-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 1.25rem; }
+    .reg-card { background: rgba(255,255,255,.08); border: 1px solid rgba(174,214,241,.2); border-radius: 12px; padding: 1.8rem 1.5rem; backdrop-filter: blur(4px); transition: background .2s; }
+    .reg-card:hover { background: rgba(255,255,255,.13); }
+    .reg-icon { font-size: 2rem; margin-bottom: .8rem; }
+    .reg-card h3 { font-family: 'Montserrat',sans-serif; font-weight: 700; font-size: 1rem; color: var(--light); margin-bottom: .4rem; }
+    .reg-card p { font-size: .9rem; color: rgba(174,214,241,.8); }
+
+    #cobertura { background: var(--white); text-align: center; }
+    .cobertura-inner { max-width: 700px; margin: 0 auto; }
+    .cobertura-highlight { display: inline-block; background: var(--pale); border: 2px solid var(--light); border-radius: 50px; padding: .6rem 2rem; font-family: 'Montserrat',sans-serif; font-weight: 700; font-size: 1rem; color: var(--blue); margin-bottom: 1.5rem; }
+    .regions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: 2rem; }
+    .region-tag { background: var(--pale); color: var(--blue); border: 1px solid var(--light); border-radius: 20px; padding: .35rem .9rem; font-size: .88rem; font-weight: 500; }
+
+    #contacto { background: var(--pale); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-info h3 { font-family: 'Montserrat',sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 1.5rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--mid); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; color: white; }
+    .contact-item-body { font-size: .95rem; }
+    .contact-item-body strong { display: block; font-family: 'Montserrat',sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: .15rem; }
+    .contact-item-body a { color: var(--navy); text-decoration: none; font-weight: 500; }
+    .contact-item-body a:hover { color: var(--mid); }
+    .cta-wsp { display: inline-flex; align-items: center; gap: .6rem; background: #25D366; color: white; padding: 1rem 2.2rem; border-radius: 8px; font-family: 'Montserrat',sans-serif; font-weight: 700; font-size: 1rem; text-decoration: none; margin-top: 2rem; transition: background .2s, transform .15s; }
+    .cta-wsp:hover { background: #1ebe5d; transform: translateY(-2px); }
+    .contact-form-card { background: var(--white); border-radius: 14px; padding: 2.5rem 2rem; box-shadow: var(--card-shadow); }
+    .contact-form-card h3 { font-family: 'Montserrat',sans-serif; font-weight: 800; color: var(--navy); margin-bottom: 1.5rem; font-size: 1.2rem; }
+    .field { margin-bottom: 1.1rem; }
+    .field label { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: .4rem; }
+    .field input, .field select, .field textarea { width: 100%; border: 1.5px solid var(--light); border-radius: 7px; padding: .7rem 1rem; font-size: .95rem; font-family: 'Source Sans 3',sans-serif; color: var(--text); background: var(--pale); transition: border-color .2s; outline: none; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--mid); background: white; }
+    .field textarea { resize: vertical; min-height: 110px; }
+    .btn-send { width: 100%; background: var(--mid); color: white; border: none; border-radius: 7px; padding: .9rem; font-family: 'Montserrat',sans-serif; font-weight: 700; font-size: .98rem; cursor: pointer; transition: background .2s, transform .15s; }
+    .btn-send:hover { background: var(--blue); transform: translateY(-2px); }
+
+    footer { background: var(--navy); color: var(--light); padding: 2.5rem 6vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: 'Montserrat',sans-serif; font-weight: 900; font-size: 1.1rem; color: var(--white); }
+    .footer-logo span { color: var(--accent); }
+    footer p { font-size: .85rem; color: rgba(174,214,241,.7); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 4rem 5vw 3rem; }
+      .hero-image { display: none; }
+      #fotogrametria, .subd-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 5vw; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) { section { padding: 3.5rem 5vw; } h2 { font-size: 1.7rem; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Geoplan<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#fotogrametria">Fotogrametría</a></li>
+    <li><a href="#subdivisiones">Subdivisiones</a></li>
+    <li><a href="#regularizaciones">Regularizaciones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Ingeniería Forestal &amp; Topografía</p>
+    <h1>Medimos el terreno,<br><em>trazamos tu futuro.</em></h1>
+    <p class="hero-sub">Soluciones profesionales en topografía, fotogrametría con dron y subdivisiones prediales. Desde Linares atendemos proyectos en todo Chile.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/56991889536?text=Hola%20Geoplan%20Soluciones%2C%20quisiera%20cotizar%20sus%20servicios" class="btn-primary" target="_blank">💬 Cotizar por WhatsApp</a>
+      <a href="#servicios" class="btn-ghost">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="drone-frame">
+      <img src="Captura_de_pantalla_2026-06-08_181122.jpg" alt="Levantamiento fotogramétrico con dron" />
+    </div>
+    <div class="stat-chips">
+      <span class="chip">📐 Medición de superficies</span>
+      <span class="chip">🌲 Clasificación forestal</span>
+      <span class="chip">🗺️ Ortomosaicos RTK</span>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <p class="section-label">Lo que hacemos</p>
+  <h2>Nuestros servicios</h2>
+  <div class="divider"></div>
+  <p class="section-intro">Soluciones integrales para profesionales, empresas forestales e instituciones públicas en todo el territorio nacional.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🚁</div>
+      <h3>Levantamiento Fotogramétrico</h3>
+      <p>Vuelos con dron DJI y puntos GCP RTK/GNSS para ortomosaicos, modelos digitales de terreno y medición de superficies con precisión centimétrica.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📏</div>
+      <h3>Topografía &amp; SIG</h3>
+      <p>Levantamientos planialtimétricos, curvas de nivel, planimetrías y análisis espacial con herramientas GIS para proyectos forestales e inmobiliarios.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌲</div>
+      <h3>Inventario Forestal</h3>
+      <p>Clasificación de uso de suelo, identificación de rodales, cubicación forestal e informes de estado de las masas boscosas.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3>Subdivisiones Prediales</h3>
+      <p>Diseño y tramitación de planos de subdivisión aprobados por SAG, con cuadros de superficies, servidumbres y entrega en CBR.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏛️</div>
+      <h3>Regularizaciones de Propiedad</h3>
+      <p>Apoyo completo en trámites ante Bienes Nacionales, SII, SAG y DOM para regularizar la situación jurídica de predios rurales.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📑</div>
+      <h3>Informes Técnicos</h3>
+      <p>Memorias técnicas, fichas de catastro y documentos para presentación ante organismos públicos y privados.</p>
+    </div>
+  </div>
+</section>
+
+<section id="fotogrametria">
+  <div class="foto-img-wrap">
+    <img src="Captura_de_pantalla_2026-06-08_181122.jpg" alt="Ortomosaico con clasificación de uso de suelo y medición de superficies" />
+    <div class="foto-badge">📍 Escala 1:6.400 · Datum WGS84 H19S</div>
+  </div>
+  <div>
+    <p class="section-label">Fotogrametría con dron</p>
+    <h2>Precisión desde el aire, datos para decisiones en tierra</h2>
+    <div class="divider"></div>
+    <p class="section-intro">Utilizamos drones con corrección RTK para generar productos geoespaciales de alta precisión, listos para trámites institucionales y gestión forestal.</p>
+    <ul class="foto-features">
+      <li><span class="feat-dot"></span><span><strong>Medición de superficies:</strong> Cada polígono verificado con precisión centimétrica, apto para trámites SAG y escrituras.</span></li>
+      <li><span class="feat-dot"></span><span><strong>Clasificación forestal:</strong> Rodales por tipo — bosque en pie, cosechado, sin maderar, áreas de regeneración y suelo desnudo.</span></li>
+      <li><span class="feat-dot"></span><span><strong>Uso de suelo agrícola y mixto:</strong> Diferenciamos zonas productivas, pastizales, cultivos, caminos y cauces hídricos sobre ortomosaico.</span></li>
+      <li><span class="feat-dot"></span><span><strong>Modelos digitales:</strong> MDT, curvas de nivel y modelos de dosel forestal para planificación y evaluación de terreno.</span></li>
+      <li><span class="feat-dot"></span><span><strong>Entrega en formatos estándar:</strong> GeoTIFF, shapefile, KMZ y PDF cartográfico listo para SIG o presentación ante organismos.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="subdivisiones">
+  <div class="subd-grid">
+    <div>
+      <p class="section-label">Subdivisiones prediales</p>
+      <h2>Del predio original a cada lote legalizado</h2>
+      <div class="divider"></div>
+      <p class="section-intro">Gestionamos el proceso completo de subdivisión predial rural: desde el levantamiento topográfico hasta la inscripción en el Conservador de Bienes Raíces.</p>
+      <div class="subd-steps">
+        <div class="step"><div class="step-num">01</div><div class="step-body"><h4>Levantamiento y diseño</h4><p>Visita a terreno, medición GPS/GNSS, diseño del plano con cuadro de superficies y servidumbres.</p></div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-body"><h4>Aprobación SAG</h4><p>Presentación y seguimiento ante el Servicio Agrícola y Ganadero con toda la documentación técnica requerida.</p></div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-body"><h4>Entrega e inscripción</h4><p>Plano timbrado, shapefiles y coordenadas; apoyo en proceso de inscripción en CBR.</p></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="subd-placeholder">
+        <div style="font-size:3.5rem;">🗺️</div>
+        <div style="font-family:'Montserrat',sans-serif;font-weight:800;color:var(--navy);font-size:1.15rem;">Plano de Subdivisión Predial</div>
+        <div style="font-size:.92rem;color:var(--muted);max-width:340px;">Ejemplo real: Sector Quinamávida, Colbún · 70,24 ha · 38 lotes + Resto Predio · SAG Maule · UTM WGS84 H19S</div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem;">
+          <span class="region-tag">Cuadro de superficies</span>
+          <span class="region-tag">Servidumbres de tránsito</span>
+          <span class="region-tag">VB SAG</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="regularizaciones">
+  <p class="section-label">Regularizaciones</p>
+  <h2>Apoyamos la regularización<br>de su propiedad</h2>
+  <div class="divider" style="background:var(--accent);"></div>
+  <p class="section-intro">Acompañamos a propietarios de predios rurales en todo el proceso de regularización ante organismos del Estado, resolviendo situaciones de posesión irregular, herencias y derechos de coindominios.</p>
+  <div class="reg-grid">
+    <div class="reg-card"><div class="reg-icon">🏢</div><h3>Ministerio de Bienes Nacionales</h3><p>Tramitación bajo la Ley 16.741 y DL 2.695 para regularizar la posesión irregular de bienes raíces rurales y urbanos.</p></div>
+    <div class="reg-card"><div class="reg-icon">🌾</div><h3>SAG – Subdivisiones rurales</h3><p>Gestión de aprobaciones para subdivisión de predios agrícolas con todos los antecedentes técnicos y planimétricos exigidos.</p></div>
+    <div class="reg-card"><div class="reg-icon">📊</div><h3>SII – Actualización de Roles</h3><p>Apoyo en actualización catastral, cambios de avalúo y corrección de superficies ante el Servicio de Impuestos Internos.</p></div>
+    <div class="reg-card"><div class="reg-icon">🏗️</div><h3>DOM Municipal</h3><p>Trámites de subdivisión y fusión de lotes urbanos ante las Direcciones de Obras Municipales de la Región del Maule y otras regiones.</p></div>
+  </div>
+</section>
+
+<section id="cobertura">
+  <div class="cobertura-inner">
+    <p class="section-label" style="text-align:center;">Dónde trabajamos</p>
+    <h2>Base en Linares,<br>alcance en todo Chile</h2>
+    <div class="divider" style="margin:1rem auto 1.5rem;"></div>
+    <p class="section-intro" style="margin:0 auto 1.5rem;text-align:center;">Nuestra oficina está en Linares, Región del Maule, pero nos desplazamos a cualquier región del país donde se requieran nuestros servicios.</p>
+    <div class="cobertura-highlight">📍 Linares → Todo Chile</div>
+    <div class="regions">
+      <span class="region-tag">Región del Maule</span>
+      <span class="region-tag">Región del Biobío</span>
+      <span class="region-tag">Región de La Araucanía</span>
+      <span class="region-tag">Región de Los Ríos</span>
+      <span class="region-tag">Región de Los Lagos</span>
+      <span class="region-tag">Región del Ñuble</span>
+      <span class="region-tag">Región Metropolitana</span>
+      <span class="region-tag">+ donde se solicite</span>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <p class="section-label">Contacto</p>
+  <h2>Conversemos sobre su proyecto</h2>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Geoplan Soluciones</h3>
+      <div class="contact-items">
+        <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-item-body"><strong>Ubicación</strong>Linares, Región del Maule, Chile</div></div>
+        <div class="contact-item"><div class="contact-icon">✉️</div><div class="contact-item-body"><strong>Correo electrónico</strong><a href="mailto:geoplan.soluciones@gmail.com">geoplan.soluciones@gmail.com</a></div></div>
+        <div class="contact-item"><div class="contact-icon">📱</div><div class="contact-item-body"><strong>Teléfono / WhatsApp</strong><a href="tel:+56991889536">+56 9 9188 9536</a></div></div>
+        <div class="contact-item"><div class="contact-icon">🕐</div><div class="contact-item-body"><strong>Horario de atención</strong>Lunes a Viernes, 9:00 – 18:00 hrs</div></div>
+      </div>
+      <a href="https://wa.me/56991889536?text=Hola%20Geoplan%20Soluciones%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n" class="cta-wsp" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+    </div>
+    <div class="contact-form-card">
+      <h3>Solicitar cotización</h3>
+      <div class="field"><label>Nombre completo</label><input type="text" placeholder="Su nombre" /></div>
+      <div class="field"><label>Correo electrónico</label><input type="email" placeholder="correo@ejemplo.com" /></div>
+      <div class="field"><label>Servicio de interés</label>
+        <select>
+          <option value="">Seleccione un servicio…</option>
+          <option>Levantamiento Fotogramétrico con Dron</option>
+          <option>Topografía y Levantamiento de Terreno</option>
+          <option>Subdivisión Predial (SAG)</option>
+          <option>Regularización ante Bienes Nacionales</option>
+          <option>Inventario Forestal</option>
+          <option>Otro / Consulta general</option>
+        </select>
+      </div>
+      <div class="field"><label>Descripción del proyecto</label><textarea placeholder="Describa su predio, superficie aproximada, ubicación y lo que necesita…"></textarea></div>
+      <button class="btn-send" onclick="window.location.href='mailto:geoplan.soluciones@gmail.com?subject=Solicitud%20de%20Cotizaci%C3%B3n%20-%20Geoplan%20Soluciones'">Enviar solicitud ✉️</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">Geoplan<span>.</span>Soluciones</div>
+    </div>
+  <p>© 2026 · Linares, Maule · Chile</p>
+</footer>
+
+</body>
+</html>
